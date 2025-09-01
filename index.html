@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+<title>Bexruzjon va Munisaxonning nikoh to'yida faxriy mehmon bo'ling!</title>
+<style>
+body, html {
+    height: 100%; 
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;  
+    align-items: center;      
+    font-family: 'Arial', sans-serif;
+    background: url('https://static.vecteezy.com/system/resources/previews/022/769/837/non_2x/beautiful-pink-rose-flower-frame-with-watercolor-for-wedding-birthday-card-background-invitation-wallpaper-sticker-decoration-etc-vector.jpg') no-repeat center center fixed; 
+    background-size: cover;
+    overflow: hidden;
+}
+
+.invitation {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;  
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.9); 
+    color: #444;
+    text-align: center;
+    border: 2px solid #f5f5f5;  
+    box-shadow: 0 0 15px rgba(0,0,0,0.7);  
+}
+
+header h1, .details h2 {
+    color: #0ed683;
+}
+
+/* Countdown */
+.countdown {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    font-size: 1.5em;
+}
+
+.time {
+    background: rgba(33, 202, 101, 0.9);  
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.time span {
+    display: block;
+    font-size: 0.5em;
+}
+
+/* Tugmalar */
+.map-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #26ea9f;
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.map-button:hover { background-color: #bf0040; }
+
+#playPauseBtn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 30px;
+    background-color: #0ed683;  
+    color: #fff;
+    font-size: 1.2em;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;  
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); 
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+#playPauseBtn:hover { background-color: #26ea9f; transform: scale(1.05); }
+#playPauseBtn:active { background-color: #bf0040; transform: scale(0.98); }
+
+/* Matn animatsiyalari */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+}
+.delay1 { animation-delay: 0.5s; }
+.delay2 { animation-delay: 1s; }
+.delay3 { animation-delay: 1.5s; }
+.delay4 { animation-delay: 2s; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Gullarning tushishi */
+.flower {
+    position: fixed;
+    top: -50px;
+    font-size: 30px;
+    animation: fall 6s linear infinite;
+    opacity: 0.9;
+}
+@keyframes fall {
+    from { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="invitation">
+    <header>
+        <h1 class="fade-in">Hurmatli mehmonlar!</h1>
+        <p class="fade-in delay1">Sizni Bexruzjon va Munisaxonlarning nikoh to'yining faxriy mehmoni bo'lishga taklif qilamiz.</p>
+        <p class="fade-in delay2">Qalblar ezguliklarga to‘la bo‘lgan ushbu qutlug‘ kunda do‘stlar yonida bo‘ling!</p>
+    </header>
+    <section class="details fade-in delay3">
+        <p><strong>Bayramni boshlash vaqti:</strong> 26.10.2025 / soat 19:00</p>
+        <p><strong>To'y manzili:</strong> Quvvat Bobo to`yxonasi</p>
+        <a href="https://maps.app.goo.gl/44PHMkPQ37mzu9b77?g_st=ac" target="_blank" class="map-button">Karta orqali ochish</a>
+    </section>
+    <div class="countdown fade-in delay4">
+        <div id="days" class="time">00 <span>kun</span></div>
+        <div id="hours" class="time">00 <span>soat</span></div>
+        <div id="minutes" class="time">00 <span>daqiqalar</span></div>
+        <div id="seconds" class="time">00 <span>soniyalar</span></div>
+    </div>
+    <!-- Musiqa qo‘shish -->
+<!-- Musiqa qo‘shish -->
+<audio id="audioPlayer" loop>
+    <!-- Faylni loyihang papkasiga joylashtir va nomini "audio.mp3" qil -->
+    <source src="audio.mp3" type="audio/mpeg">
+    Sizning brauzeringiz audio elementni qo‘llab-quvvatlamaydi.
+</audio>
+
+<!-- Tugma -->
+<button id="playPauseBtn" onclick="togglePlayPause()">▶️ Play Music</button>
+
+
+<!-- Gullarning tushishi -->
+<div class="falling-flowers"></div>
+
+<script>
+// To'y sanasi
+const weddingDate = new Date('October 26, 2025 19:00:00').getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById('days').innerHTML = days + " <span>kun</span>";
+    document.getElementById('hours').innerHTML = hours + " <span>soat</span>";
+    document.getElementById('minutes').innerHTML = minutes + " <span>daqiqalar</span>";
+    document.getElementById('seconds').innerHTML = seconds + " <span>soniyalar</span>";
+
+    if (distance < 0) {
+        clearInterval(interval);
+        document.querySelector('.countdown').innerHTML = "To'y boshlandi!";
+    }
+}
+const interval = setInterval(updateCountdown, 1000);
+// Musiqa boshqaruvi
+const audioPlayer = document.getElementById('audioPlayer');
+const playPauseBtn = document.getElementById('playPauseBtn');
+
+function togglePlayPause() {
+    if (audioPlayer.paused) {
+        audioPlayer.play();
+        playPauseBtn.textContent = '⏸ Pause';
+    } else {
+        audioPlayer.pause();
+        playPauseBtn.textContent = '▶️ Play Music';
+    }
+}
+
+// Gullarning random tushishi
+const flowers = ["🌸","🌹","🌷","🌺","🌼"];
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+    flower.style.left = Math.random() * 100 + "vw";  
+    flower.style.animationDuration = (4 + Math.random() * 4) + "s"; 
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 8000);
+}
+setInterval(createFlower, 500);
+</script>
+</body>
+</html>
